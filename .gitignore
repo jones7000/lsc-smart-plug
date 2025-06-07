@@ -1,0 +1,5 @@
+/.esphome/
+/secrets.yaml
+*.bin
+*.uf2
+*.old
