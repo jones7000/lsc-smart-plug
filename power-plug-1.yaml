@@ -1,6 +1,6 @@
 substitutions:
-  name: "lsc-power-plug-1"
-  friendly_name: "LSC Power Plug 1"
+  name: "lsc-power-plug"
+  friendly_name: "LSC Power Plug"
  
 esphome:
   name: ${name}
