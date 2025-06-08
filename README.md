@@ -70,7 +70,7 @@ ltchiptool flash write firmware.uf2
 # Compile own firmware
 * adjust config yaml and compile
 ```
-esphome compile power-plug-js-1.yaml
+esphome compile power-plug-1.yaml
 ```
 * copy fw to local folder
 ```
