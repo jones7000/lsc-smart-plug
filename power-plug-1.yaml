@@ -1,6 +1,6 @@
 substitutions:
-  name: "lsc-power-plug"
-  friendly_name: "LSC Power Plug"
+  name: "lsc-power-plug-1"
+  friendly_name: "LSC Power Plug-1"
  
 esphome:
   name: ${name}
@@ -30,8 +30,8 @@ wifi:
   password: !secret wifi_password
 
   manual_ip:
-    static_ip: 10.0.0.212
-    gateway: 10.0.0.1
+    static_ip: !secret plug_ip_1
+    gateway: !secret gateway
     subnet: 255.255.255.0
 
   ap:
