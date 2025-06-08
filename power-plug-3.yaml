@@ -50,9 +50,10 @@ bk72xx:
 logger:
   hardware_uart: UART2
 
-button:
-  - platform: restart
-    name: "Restart LSC Power Plug"
+# TODO: obsolete
+#button:
+#  - platform: restart
+#    name: "Restart LSC Power Plug"
 
 # The relay on the device (e.g. the whole point of this device)
 switch:
