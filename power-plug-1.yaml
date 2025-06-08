@@ -57,7 +57,8 @@ switch:
     platform: gpio
     pin: 8
     device_class: outlet
-    # restore_mode: RESTORE_DEFAULT_OFF -- TODO, test how long shut down during reboot (!)
+    # TODO, test how long shut down during reboot
+    restore_mode: RESTORE_DEFAULT_OFF
     # Bind the led1 to the relay status
     on_turn_on:
       - if:
