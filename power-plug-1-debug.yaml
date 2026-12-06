@@ -1,0 +1,31 @@
+# DEBUG BUILD - bench only, not for use in the plug!
+# Logs (LibreTiny + ESPHome) go to UART1 (TX1/RX1, same wiring as for flashing),
+# because the TX2 test pad is gone.
+# On the LSC plug P10 (RX1) is the blue status LED and P11 (TX1) is the SEL pin
+# of the BL0937, so status_led and all sensors are removed here.
+# Same name as plug 1, so the stored preferences (FlashDB) stay the same.
+
+substitutions:
+  name: "lsc-power-plug-1"
+  friendly_name: "LSC Power Plug 1"
+
+packages:
+  common: !include common.yaml
+
+wifi:
+  manual_ip:
+    static_ip: !secret plug_ip_1
+
+bk72xx:
+  framework:
+    uart_port: 1          # LibreTiny's own log output on UART1
+    loglevel: debug
+    sdk_silent: none      # also show Beken SDK messages during boot
+    debug: [WIFI, FDB, OTA]
+
+logger:
+  hardware_uart: UART1
+  level: VERBOSE
+
+status_led: !remove
+sensor: !remove
