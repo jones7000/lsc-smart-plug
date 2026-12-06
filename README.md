@@ -68,12 +68,27 @@ ltchiptool flash write firmware.uf2
 * default wifi pass: 12345678
 
 # Compile own firmware
-* adjust config yaml and compile
+Config is split into `common.yaml` (shared) and `power-plug-<n>.yaml` (name + IP).
+Requires ESPHome >= 2026.11.0 (contains the LibreTiny pulse_counter fix, the external wjtje component is no longer needed).
+
+* enter dev shell (ESPHome from nixpkgs, pinned in `flake.lock`)
+```sh
+nix develop
 ```
+* compile
+```sh
 esphome compile power-plug-1.yaml
 ```
-* copy fw to local folder
-```
+* copy fw to local folder (`firmware.bin` is the UF2 OTA package)
+```sh
 cp .esphome/build/lsc-power-plug-1/.pioenvs/lsc-power-plug-1/firmware.bin firmware-lsc-1.bin
 ```
-* flash OTA
+* flash OTA: upload `firmware-lsc-1.bin` in the device web UI (`http://<ip>/`, OTA Update), or
+```sh
+esphome upload power-plug-1.yaml --device <ip>
+```
+* update ESPHome: `nix flake update`
+* build and upload directly:
+```sh
+esphome run power-plug-1.yaml --device <ip>
+```

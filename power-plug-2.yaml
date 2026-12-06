@@ -1,0 +1,10 @@
+substitutions:
+  name: "lsc-power-plug-2"
+  friendly_name: "LSC Power Plug 2"
+
+packages:
+  common: !include common.yaml
+
+wifi:
+  manual_ip:
+    static_ip: !secret plug_ip_2
