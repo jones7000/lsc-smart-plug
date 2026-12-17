@@ -12,7 +12,7 @@ Changes compared to the original:
 - Temperature and uptime sensors, debug build for UART logs
 - Nix flake with ESPHome
 
-![Opened plug with UART wires](images/lsc-teardown.jpg)
+![BK7231N](images/BK7231N_front.jpg)
 
 ## Features
 
