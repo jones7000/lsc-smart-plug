@@ -10,7 +10,38 @@ esphome:
 
   project:
     name: "jones.lsc-power-plug"
-    version: "1.1.0"
+    version: "1.2.0"
+
+  # Delayed relay restore: the relay coil (JY32F, 3 V) and the WiFi calibration
+  # of the BK7231N both load the small BP2525 supply. Switch the relay on only
+  # after the boot has settled.
+  on_boot:
+    priority: -100
+    then:
+      - delay: ${relay_restore_delay}
+      - if:
+          condition:
+            lambda: 'return id(relay_state);'
+          then:
+            - switch.turn_on: rl1
+      - globals.set:
+          id: relay_boot_done
+          value: "true"
+
+substitutions:
+  relay_restore_delay: 5s
+
+globals:
+  # last relay state, stored in flash (replaces restore_mode of the switch)
+  - id: relay_state
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  # true once the delayed restore ran; before that, relay changes are not stored
+  - id: relay_boot_done
+    type: bool
+    restore_value: false
+    initial_value: "false"
 
 bk72xx:
   board: cb2s
@@ -50,16 +81,30 @@ switch:
     platform: gpio
     pin: 8
     device_class: outlet
-    # TODO: test how long shut down during reboot
-    restore_mode: RESTORE_DEFAULT_OFF
+    # always off at boot, the last state is restored delayed in esphome.on_boot
+    restore_mode: ALWAYS_OFF
     # Bind the led1 to the relay status
     on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(relay_boot_done);'
+          then:
+            - globals.set:
+                id: relay_state
+                value: "true"
       - if:
           condition:
             switch.is_on: c1
           then:
             - light.turn_on: led1
     on_turn_off:
+      - if:
+          condition:
+            lambda: 'return id(relay_boot_done);'
+          then:
+            - globals.set:
+                id: relay_state
+                value: "false"
       - light.turn_off: led1
   # Config for the status led
   - id: c1
