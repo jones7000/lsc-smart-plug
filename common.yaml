@@ -1,5 +1,7 @@
-# Shared config for all LSC Smart Connect power plugs (BK7231N / CB2S)
+# Shared config for all LSC Smart Connect power plugs
 # Requires ESPHome >= 2026.11.0 (contains the LibreTiny pulse_counter fix, esphome#21271).
+# Pins, board and power metering are in hardware/cb2s.yaml (BK7231N) and
+# hardware/t1-2s.yaml (BK7238); each device file includes one of them.
 # Each device file sets the substitutions `name`, `friendly_name` and `wifi.manual_ip.static_ip`.
 
 esphome:
@@ -13,7 +15,7 @@ esphome:
     version: "1.2.0"
 
   # Delayed relay restore: the relay coil (JY32F, 3 V) and the WiFi calibration
-  # of the BK7231N both load the small BP2525 supply. Switch the relay on only
+  # of the chip both load the small BP2525 supply. Switch the relay on only
   # after the boot has settled.
   on_boot:
     priority: -100
@@ -43,9 +45,6 @@ globals:
     restore_value: false
     initial_value: "false"
 
-bk72xx:
-  board: cb2s
-
 api:
   # default esphome devices reboot after 15 minutes not connected to Home-Assistant
   # reboot_timeout: 0s
@@ -70,16 +69,12 @@ captive_portal:
 web_server:
   port: 80
 
-# Enable logging (on LOG UART)
-logger:
-  hardware_uart: UART2
-
 # The relay on the device (e.g. the whole point of this device)
 switch:
   - id: rl1
     name: "Output"
     platform: gpio
-    pin: 8
+    pin: ${relay_pin}
     device_class: outlet
     # always off at boot, the last state is restored delayed in esphome.on_boot
     restore_mode: ALWAYS_OFF
@@ -135,7 +130,7 @@ switch:
 binary_sensor:
   - platform: gpio
     pin:
-      number: 7
+      number: ${button_pin}
       inverted: true
       mode:
         input: true
@@ -150,43 +145,13 @@ binary_sensor:
         then:
           - switch.toggle: rl1
 
-# The Blue LED is used for status
-status_led:
-  pin: 10
-
-# The Red LED indicates Relay status
+# LED that indicates Relay status, led1_pin is defined in hardware/*.yaml
 light:
   - platform: binary
     output: led1_pin
     id: led1
 
-output:
-  - id: led1_pin
-    platform: gpio
-    pin: 6
-
 sensor:
-  # Energy monitoring (BL0937). Pulse counting on LibreTiny is fixed upstream
-  # since ESPHome 2026.11.0, the external wjtje pulse_counter is no longer needed.
-  - platform: hlw8012
-    model: BL0937
-    current_resistor: 0.0011
-    voltage_divider: 1661.8
-    change_mode_every: 2
-    sel_pin:
-      number: 11
-      inverted: true
-    cf_pin: 26
-    cf1_pin: 24
-    current:
-      name: "Current"
-    voltage:
-      name: "Voltage"
-    power:
-      name: "Power"
-    energy:
-      name: "Energy"
-    update_interval: 5s
   # Temp
   - platform: internal_temperature
     name: "Internal Temperature"

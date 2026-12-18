@@ -6,6 +6,8 @@ Only needed for the first flash or to recover a plug. An ESP8266 board serves as
 
 ## Wiring
 
+The table and photos show the CB2S. For the T1-2S-NL see [below](#t1-2s-nl-bk7238).
+
 | From | To | Note |
 | --- | --- | --- |
 | Supply +3.3 V | CB2S **3V3** (back) | not 5 V |
@@ -23,6 +25,12 @@ Only needed for the first flash or to recover a plug. An ESP8266 board serves as
 | --- | --- |
 | ![CB2S front](../images/BK7231N_front.jpg) | ![CB2S back](../images/BK7231N_back.jpg) |
 
+### T1-2S-NL (BK7238)
+
+The same signals are needed (3V3, GND, RX1 = P10, TX1 = P11, CEN), but the pads are in different places than on the
+CB2S. Use the [LibreTiny pinout](https://docs.libretiny.eu/boards/t1-2s/), not the photos above.
+Not tested with this project yet.
+
 ## Flash
 
 PlatformIO installs ltchiptool on the first `esphome compile`. Your user must be in the `dialout` group.
@@ -36,6 +44,9 @@ $LT flash read -d $PORT bk72xx backup-plug-1.bin    # back up the original firmw
 $LT flash write -d $PORT $BUILD/firmware.uf2        # not firmware.ota.uf2
 ```
 
+For another plug, adjust `lsc-power-plug-1` in `BUILD` and the backup file name. Never flash a CB2S build on a
+T1-2S-NL or the other way round.
+
 When ltchiptool prints `Connecting...`, tap CEN to GND for about 0.5 s.
 
 ## Troubleshooting
@@ -45,6 +56,8 @@ When ltchiptool prints `Connecting...`, tap CEN to GND for about 0.5 s.
 - **No connection:** check RX/TX, the RST-GND wire on the ESP8266 and the 3.3 V supply.
 
 ## Reading the boot log
+
+Only for the CB2S. The T1-2S-NL build has no UART log, because its pins are used by the status LED and the BL0937.
 
 The normal firmware logs on UART2, whose test pad (TX2) tears off easily. `power-plug-1-debug.yaml` logs on UART1
 instead, using the same wiring as for flashing. It has no status LED or sensors and is for the bench only.

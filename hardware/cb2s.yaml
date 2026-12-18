@@ -1,0 +1,46 @@
+# Hardware: LSC plug with Tuya CB2S module (BK7231N), PCB label WP02GE-F
+# Include together with common.yaml.
+
+substitutions:
+  relay_pin: "8"
+  button_pin: "7"
+
+bk72xx:
+  board: cb2s
+
+# Enable logging (on LOG UART)
+logger:
+  hardware_uart: UART2
+
+# The Blue LED is used for status
+status_led:
+  pin: 10
+
+# The Red LED indicates Relay status
+output:
+  - id: led1_pin
+    platform: gpio
+    pin: 6
+
+sensor:
+  # Energy monitoring (BL0937). Pulse counting on LibreTiny is fixed upstream
+  # since ESPHome 2026.11.0, the external wjtje pulse_counter is no longer needed.
+  - platform: hlw8012
+    model: BL0937
+    current_resistor: 0.0011
+    voltage_divider: 1661.8
+    change_mode_every: 2
+    sel_pin:
+      number: 11
+      inverted: true
+    cf_pin: 26
+    cf1_pin: 24
+    current:
+      name: "Current"
+    voltage:
+      name: "Voltage"
+    power:
+      name: "Power"
+    energy:
+      name: "Energy"
+    update_interval: 5s

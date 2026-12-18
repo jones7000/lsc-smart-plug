@@ -1,0 +1,60 @@
+# Hardware: LSC plug with Tuya T1-2S-NL module (BK7238), e.g. LSC 3202087.2
+# Include together with common.yaml.
+# Pins and calibration start values from
+# https://devices.esphome.io/devices/lsc-plug-32020872/
+# NOT YET TESTED on a real plug. Check the pins if your model number differs.
+
+substitutions:
+  relay_pin: "24"
+  button_pin: "26"
+
+bk72xx:
+  board: t1-2s
+
+# No UART logging: P11 (TX1) is the status LED and P1 (RX2) the SEL pin of the
+# BL0937. Logs are still available over WiFi (esphome logs).
+logger:
+  baud_rate: 0
+
+# Status LED
+status_led:
+  pin:
+    number: 11
+    inverted: true
+
+# LED that indicates Relay status
+output:
+  - id: led1_pin
+    platform: gpio
+    pin:
+      number: 9
+      inverted: true
+
+sensor:
+  # Energy monitoring (BL0937). The calibration values are start values only,
+  # compare them with a reference meter: first voltage_divider, then current_resistor.
+  - platform: hlw8012
+    model: BL0937
+    current_resistor: 0.00107
+    voltage_divider: 803.059
+    change_mode_every: 2
+    sel_pin:
+      number: 1
+      inverted: true
+    cf_pin:
+      number: 6
+      inverted: true
+    cf1_pin:
+      number: 8
+      inverted: true
+    current:
+      name: "Current"
+      filters:
+        - multiply: 0.450158
+    voltage:
+      name: "Voltage"
+    power:
+      name: "Power"
+    energy:
+      name: "Energy"
+    update_interval: 5s

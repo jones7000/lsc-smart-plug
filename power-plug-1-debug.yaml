@@ -11,6 +11,7 @@ substitutions:
 
 packages:
   common: !include common.yaml
+  hardware: !include hardware/cb2s.yaml
 
 wifi:
   manual_ip:
