@@ -1,8 +1,8 @@
-# Hardware: LSC plug with Tuya T1-2S-NL module (BK7238), e.g. LSC 3202087.2
+# Hardware: LSC plug with Tuya T1-2S-NL module (BK7238), LSC 3202087.2
 # Include together with common.yaml.
-# Pins and calibration start values from
+# Pins from
 # https://devices.esphome.io/devices/lsc-plug-32020872/
-# NOT YET TESTED on a real plug. Check the pins if your model number differs.
+# Tested on a 3202087.2. Check the pins if your model number differs.
 
 substitutions:
   relay_pin: "24"
@@ -31,12 +31,13 @@ output:
       inverted: true
 
 sensor:
-  # Energy monitoring (BL0937). The calibration values are start values only,
-  # compare them with a reference meter: first voltage_divider, then current_resistor.
+  # Energy monitoring (BL0937). Calibrated on one plug against a reference meter
+  # at 228 V / 8.07 A / 1824 W. To recalibrate: voltage_divider sets the voltage,
+  # then current_resistor the power, then the filter the current.
   - platform: hlw8012
     model: BL0937
-    current_resistor: 0.00107
-    voltage_divider: 803.059
+    current_resistor: 0.0010629
+    voltage_divider: 1620.33
     change_mode_every: 2
     sel_pin:
       number: 1
@@ -50,7 +51,7 @@ sensor:
     current:
       name: "Current"
       filters:
-        - multiply: 0.450158
+        - multiply: 0.90217
     voltage:
       name: "Voltage"
     power:

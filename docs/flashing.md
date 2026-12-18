@@ -29,7 +29,6 @@ The table and photos show the CB2S. For the T1-2S-NL see [below](#t1-2s-nl-bk723
 
 The same signals are needed (3V3, GND, RX1 = P10, TX1 = P11, CEN), but the pads are in different places than on the
 CB2S. Use the [LibreTiny pinout](https://docs.libretiny.eu/boards/t1-2s/), not the photos above.
-Not tested with this project yet.
 
 ## Flash
 

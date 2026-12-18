@@ -37,9 +37,9 @@ There are two variants. The label on the WiFi module tells you which one you hav
 | BL0937 SEL (inverted) | P11 | P1 |
 | BL0937 CF, CF1 | P26, P24 | P6, P8 (inverted) |
 
-> **T1-2S-NL:** The firmware compiles but has not been tested on a real plug yet. The pins come from the
-> [ESPHome page for the LSC 3202087.2](https://devices.esphome.io/devices/lsc-plug-32020872/). Check them if your
-> model number differs. The power metering values are start values and need calibration.
+> **T1-2S-NL:** Tested on an LSC 3202087.2. The pins come from the
+> [ESPHome page for this model](https://devices.esphome.io/devices/lsc-plug-32020872/). Check them if your model
+> number differs. The power metering was calibrated on one plug, so check yours against a reference meter.
 
 Parts of the CB2S variant, PCB label **WP02GE-F**:
 
@@ -67,7 +67,7 @@ The first flash is done via UART, see [docs/flashing.md](docs/flashing.md). Afte
 esphome run power-plug-1.yaml --device <ip>
 ```
 
-To add a plug, copy the `power-plug-<n>.yaml` of the same variant (1-3: CB2S, 4: T1-2S-NL), change the names and
+To add a plug, copy the `power-plug-<n>.yaml` of the same variant (1-3: CB2S, 4-5: T1-2S-NL), change the names and
 add its IP to `secrets.yaml`.
 
 ## Documentation
